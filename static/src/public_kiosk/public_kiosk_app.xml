@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Hide Branding in Setting Screen and apply custom layout -->
+    <t t-inherit="hr_attendance.PublicKiosksSettingScreen" t-inherit-mode="extension">
+        <xpath expr="//*[contains(@class, 'o_hr_kiosk_mode_bottom')]" position="replace"/>
+    </t>
+
+    <!-- Refine Main Kiosk App for Redesign -->
+    <t t-inherit="hr_attendance.public_kiosk_app" t-inherit-mode="extension">
+        <!-- Remove old branding/footer section entirely -->
+        <xpath expr="//div[contains(@class, 'o_hr_kiosk_mode_bottom') and (contains(@class, 'mx-auto') or contains(@class, 'justify-content-between'))]" position="replace">
+             <div class="wahari-kiosk-footer fixed-bottom pb-5 d-flex justify-content-center">
+                <t t-if="props.kioskMode !== 'barcode'">
+                    <button t-on-click="() => this.switchDisplay('manual')"  class="btn btn-light btn-lg rounded-pill px-5 shadow-lg">
+                        <i class="fa fa-user-o me-2"/>
+                        <span>Identify Manually</span>
+                    </button>
+                </t>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Optional: Override the card layout if needed for deeper customization -->
+    <t t-inherit="hr_attendance.CardLayout" t-inherit-mode="extension">
+        <!-- We can add a custom overlay or just let CSS handle it via .o_attendance_background -->
+    </t>
+
+</templates>

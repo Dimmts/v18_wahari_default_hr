@@ -1,0 +1,181 @@
+// Modern Premium Glassmorphic Theme for Wahari HR Kiosk
+// No external fonts, using high-quality system font stack.
+
+:root {
+    --wahari-primary: #fd7e14;
+    --wahari-primary-rgb: 253, 126, 20;
+    --wahari-bg-start: #f8f9fa;
+    --wahari-bg-end: #e9ecef;
+    --wahari-text: #1d1d1f;
+    --wahari-secondary-text: #4b4b4f;
+    --wahari-glass-bg: rgba(255, 255, 255, 0.7);
+    --wahari-glass-border: rgba(255, 255, 255, 0.4);
+    --wahari-card-shadow: 0 24px 48px rgba(0, 0, 0, 0.06);
+}
+
+.o_attendance_background {
+    background: linear-gradient(135deg, var(--wahari-bg-start) 0%, var(--wahari-bg-end) 100%) !important;
+    background-image: none !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji" !important;
+    color: var(--wahari-text) !important;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: fixed;
+        top: -15%;
+        right: 5%;
+        width: 60%;
+        height: 60%;
+        background: radial-gradient(circle, rgba(var(--wahari-primary-rgb), 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+        filter: blur(60px);
+        z-index: -1;
+        animation: pulseBlob 15s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes pulseBlob {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.1) translate(-2%, 5%); // Adjusted for right-side blobs
+    }
+}
+
+.o_hr_attendance_kiosk_mode {
+    background: transparent !important;
+    animation: fadeInSlide 1s cubic-bezier(0.16, 1, 0.3, 1);
+
+    // Ensure company logo blends with background (removing white box)
+    .o_hr_attendance_kiosk_company_image,
+    img[t-att-src*='company_logo'],
+    .o_hr_kiosk_mode_top_header img {
+        background: transparent !important;
+        mix-blend-mode: multiply !important;
+        filter: saturate(1.2) !important;
+    }
+
+    // Glassmorphic Card Redesign
+    .btn-light,
+    .o_hr_attendance_kiosk_card {
+        background: var(--wahari-glass-bg) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        border: 1px solid var(--wahari-glass-border) !important;
+        box-shadow: var(--wahari-card-shadow) !important;
+        border-radius: 32px !important;
+        padding: 48px !important;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+        &:hover {
+            transform: translateY(-12px) scale(1.01) !important;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12) !important;
+            border-color: rgba(var(--wahari-primary-rgb), 0.3) !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        .fa-barcode,
+        .fa-user-o {
+            font-size: 4rem !important;
+            margin-bottom: 2.5rem !important;
+            color: var(--wahari-text);
+            opacity: 0.9;
+        }
+
+        img {
+            margin-bottom: 2.5rem !important;
+            border-radius: 16px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05));
+        }
+
+        h5,
+        .h5 {
+            font-weight: 600 !important;
+            letter-spacing: -0.5px;
+        }
+    }
+
+    // Modern Minimalist Clock
+    .o_hr_kiosk_mode_top_time {
+        top: 80px;
+        background: transparent !important;
+        border: none !important;
+
+        .display-6 {
+            font-size: 5rem !important;
+            font-weight: 800 !important;
+            color: var(--wahari-text);
+            letter-spacing: -3px;
+            margin-bottom: 0.5rem !important;
+            opacity: 0.95;
+        }
+
+        .small {
+            font-size: 1rem !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--wahari-secondary-text);
+            opacity: 0.7;
+        }
+    }
+
+    // Floating Interaction Button
+    .wahari-kiosk-footer {
+        bottom: 60px !important;
+
+        .btn.rounded-pill {
+            background: var(--wahari-text) !important;
+            color: white !important;
+            border: none !important;
+            padding: 18px 48px !important;
+            font-size: 1.1rem !important;
+            font-weight: 600;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+            i {
+                color: white !important;
+            }
+
+            &:hover {
+                background: var(--wahari-primary) !important;
+                transform: translateY(-5px) scale(1.05) !important;
+                box-shadow: 0 20px 40px rgba(var(--wahari-primary-rgb), 0.25) !important;
+            }
+        }
+    }
+}
+
+@keyframes fadeInSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .o_hr_attendance_kiosk_mode {
+        .o_hr_kiosk_mode_top_time {
+            position: relative;
+            top: 20px;
+            margin-bottom: 2rem;
+
+            .display-6 {
+                font-size: 3.5rem !important;
+            }
+        }
+
+        .btn-light,
+        .o_hr_attendance_kiosk_card {
+            padding: 30px !important;
+        }
+    }
+}

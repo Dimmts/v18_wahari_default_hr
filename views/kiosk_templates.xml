@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="public_kiosk_mode_wahari" inherit_id="hr_attendance.public_kiosk_mode">
+        <xpath expr="//t[@t-set='head']" position="inside">
+            <!-- External fonts removed as per request -->
+        </xpath>
+    </template>
+</odoo>
